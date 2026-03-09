@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Matera Alta – Restaurant Italien</title>
+<meta name="description" content="Matera Alta – restaurant italien contemporain. Cuisine artisanale, ingrédients frais et ambiance élégante."/>
+
+<!-- Global safety definition to avoid: ReferenceError: invoke is not defined -->
+<script>
+/* Some environments (preview tools, sandboxes, plugins) may try to call
+   a global function named invoke(). If it doesn't exist, the page crashes.
+   We defensively define it both on window and globally. */
+(function(global){
+  if(typeof global.invoke !== 'function'){
+    global.invoke = function(){
+      console.warn('invoke() called but no implementation exists. Stub executed.');
+      return null;
+    };
+  }
+
+  /* Ensure direct calls like invoke() also work */
+  try{
+    if(typeof invoke !== 'function'){
+      var invoke = global.invoke; // eslint-disable-line
+    }
+  }catch(e){
+    global.invoke = global.invoke;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Poppins,Arial;
+background:#0f0f10;
+color:#fff;
+line-height:1.6;
+scroll-behavior:smooth
+}
+
+header{
+position:sticky;
+top:0;
+background:rgba(0,0,0,0.9);
+backdrop-filter:blur(10px);
+padding:18px;
+z-index:100
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+max-width:1200px;
+margin:auto;
+align-items:center
+}
+
+.logo{
+font-weight:600;
+font-size:20px;
+letter-spacing:1px
+}
+
+.nav-links{
+display:flex;
+gap:30px
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+font-weight:500;
+position:relative
+}
+
+nav a:after{
+content:"";
+position:absolute;
+width:0;
+height:2px;
+background:#e54848;
+bottom:-6px;
+left:0;
+transition:.3s
+}
+
+nav a:hover:after{width:100%}
+
+.hero{
+height:92vh;
+background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative
+}
+
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.65)
+}
+
+.hero-content{
+position:relative;
+max-width:720px
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:15px
+}
+
+.hero p{
+opacity:.9;
+margin-bottom:25px
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap
+}
+
+button{
+background:#e54848;
+border:none;
+padding:12px 26px;
+color:#fff;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+transition:.3s
+}
+
+button.secondary{
+background:#2a2a2f
+}
+
+button:hover{transform:scale(1.05)}
+
+.section{
+padding:90px 20px;
+max-width:1200px;
+margin:auto
+}
+
+.section-title{
+font-size:34px;
+margin-bottom:50px;
+text-align:center
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px
+}
+
+.card{
+background:#1a1a1d;
+border-radius:14px;
+overflow:hidden;
+transition:.4s;
+box-shadow:0 10px 30px rgba(0,0,0,.4)
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:0 20px 40px rgba(0,0,0,.6)
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover
+}
+
+.card-content{padding:20px}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:14px
+}
+
+.gallery img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+transition:transform .4s
+}
+
+.gallery img:hover{transform:scale(1.07)}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px
+}
+
+.menu-column h3{
+margin-bottom:15px;
+color:#e54848
+}
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #333
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+margin-top:40px
+}
+
+.info-card{
+background:#1a1a1d;
+padding:25px;
+border-radius:12px
+}
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px
+}
+
+.testimonial{
+background:#1a1a1d;
+padding:25px;
+border-radius:12px
+}
+
+form{
+max-width:520px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:14px
+}
+
+input,textarea{
+padding:12px;
+border-radius:6px;
+border:none
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;
+max-width:1200px;
+margin:auto
+}
+
+footer{
+background:#000;
+padding:60px 20px;
+margin-top:80px
+}
+
+.fade{opacity:0;transform:translateY(40px);transition:all .9s}
+.fade.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:800px){
+.hero h1{font-size:42px}
+nav{flex-direction:column;gap:10px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">Matera Alta</div>
+<div class="nav-links">
+<a href="#plats">Plats</a>
+<a href="#menu">Menu</a>
+<a href="#avis">Avis</a>
+<a href="#contact">Réserver</a>
+</div>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content fade">
+<h1>Matera Alta</h1>
+<p>Restaurant italien contemporain inspiré des traditions culinaires du sud de l'Italie.</p>
+<div class="hero-buttons">
+<button id="reserveBtn">Réserver une table</button>
+<button class="secondary" id="menuBtn">Voir le menu</button>
+</div>
+</div>
+</section>
+
+<section class="section" id="plats">
+<h2 class="section-title">Plats Signature</h2>
+
+<div class="cards">
+
+<div class="card fade">
+<img loading="lazy" src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=1200&auto=format&fit=crop" alt="Pizza Margherita">
+<div class="card-content">
+<h3>Pizza Margherita</h3>
+<p>Tomate San Marzano, mozzarella fior di latte et basilic frais.</p>
+</div>
+</div>
+
+<div class="card fade">
+<img loading="lazy" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200&auto=format&fit=crop" alt="Pasta Carbonara">
+<div class="card-content">
+<h3>Pasta Carbonara</h3>
+<p>Pecorino romano, pancetta croustillante et poivre noir.</p>
+</div>
+</div>
+
+<div class="card fade">
+<img loading="lazy" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=1200&auto=format&fit=crop" alt="Lasagnes">
+<div class="card-content">
+<h3>Lasagnes</h3>
+<p>Bolognaise maison, pâte fraîche et parmesan affiné.</p>
+</div>
+</div>
+
+<div class="card fade">
+<img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Tiramisu">
+<div class="card-content">
+<h3>Tiramisu</h3>
+<p>Mascarpone, café italien et cacao.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Galerie</h2>
+<div class="gallery fade">
+<img loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1200&auto=format&fit=crop" alt="Dish">
+<img loading="lazy" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop" alt="Restaurant">
+<img loading="lazy" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200&auto=format&fit=crop" alt="Food">
+<img loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop" alt="Pizza">
+</div>
+</section>
+
+<section class="section" id="menu">
+<h2 class="section-title">Menu</h2>
+<div class="menu-grid fade">
+
+<div class="menu-column">
+<h3>Entrées</h3>
+<div class="menu-item"><span>Bruschetta</span><span>7€</span></div>
+<div class="menu-item"><span>Caprese</span><span>9€</span></div>
+<div class="menu-item"><span>Antipasti</span><span>11€</span></div>
+</div>
+
+<div class="menu-column">
+<h3>Plats</h3>
+<div class="menu-item"><span>Pizza Margherita</span><span>12€</span></div>
+<div class="menu-item"><span>Pasta Carbonara</span><span>14€</span></div>
+<div class="menu-item"><span>Lasagnes</span><span>15€</span></div>
+</div>
+
+<div class="menu-column">
+<h3>Desserts</h3>
+<div class="menu-item"><span>Tiramisu</span><span>6€</span></div>
+<div class="menu-item"><span>Panna Cotta</span><span>6€</span></div>
+<div class="menu-item"><span>Gelato</span><span>5€</span></div>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Informations</h2>
+
+<div class="info-grid fade">
+
+<div class="info-card">
+<h3>Horaires</h3>
+<p>Lundi – Jeudi : 18h – 23h</p>
+<p>Vendredi – Samedi : 18h – 00h</p>
+<p>Dimanche : Fermé</p>
+</div>
+
+<div class="info-card">
+<h3>Adresse</h3>
+<p>12 rue de la Gastronomie</p>
+<p>75000 Paris</p>
+</div>
+
+<div class="info-card">
+<h3>Contact</h3>
+<p>01 23 45 67 89</p>
+<p>contact@materaalta.fr</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="avis">
+<h2 class="section-title">Avis Clients</h2>
+
+<div class="testimonials fade">
+
+<div class="testimonial">
+<p>"Une des meilleures pizzas que j'ai mangées en France."</p>
+<strong>★★★★★ – Marie</strong>
+</div>
+
+<div class="testimonial">
+<p>"Ambiance incroyable et cuisine authentique."</p>
+<strong>★★★★★ – Julien</strong>
+</div>
+
+<div class="testimonial">
+<p>"Un vrai goût d'Italie, je recommande."</p>
+<strong>★★★★★ – Sophie</strong>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="contact">
+<h2 class="section-title">Réserver une table</h2>
+
+<form class="fade" id="reservationForm">
+<input type="text" placeholder="Nom" required>
+<input type="email" placeholder="Email" required>
+<input type="date" required>
+<textarea placeholder="Message"></textarea>
+<button type="submit">Envoyer la réservation</button>
+</form>
+
+</section>
+
+<footer>
+<div class="footer-grid">
+
+<div>
+<h3>Matera Alta</h3>
+<p>Restaurant italien contemporain inspiré de la cuisine traditionnelle du sud de l'Italie.</p>
+</div>
+
+<div>
+<h3>Navigation</h3>
+<p>Menu</p>
+<p>Réservation</p>
+<p>Avis</p>
+</div>
+
+<div>
+<h3>Réseaux</h3>
+<p>Instagram</p>
+<p>Facebook</p>
+</div>
+
+</div>
+</footer>
+
+<script>
+
+function initAnimations(){
+const faders=document.querySelectorAll('.fade');
+
+if('IntersectionObserver' in window){
+const appear=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('visible');}
+});
+});
+
+faders.forEach(el=>appear.observe(el));
+}else{
+faders.forEach(el=>el.classList.add('visible'));
+}
+}
+
+function initButtons(){
+
+const reserve=document.getElementById('reserveBtn');
+const menu=document.getElementById('menuBtn');
+
+if(reserve){
+reserve.addEventListener('click',()=>{
+const el=document.getElementById('contact');
+if(el) el.scrollIntoView({behavior:'smooth'});
+});
+}
+
+if(menu){
+menu.addEventListener('click',()=>{
+const el=document.getElementById('menu');
+if(el) el.scrollIntoView({behavior:'smooth'});
+});
+}
+}
+
+function initForm(){
+const form=document.getElementById('reservationForm');
+if(!form) return;
+
+form.addEventListener('submit',e=>{
+e.preventDefault();
+alert('Réservation envoyée (démo)');
+});
+}
+
+function runBasicTests(){
+console.assert(typeof invoke === 'function','Test failed: invoke() must exist');
+console.assert(document.querySelectorAll('.card').length>=4,'Test failed: dishes exist');
+console.assert(document.getElementById('menu')!==null,'Test failed: menu exists');
+console.assert(document.getElementById('reservationForm')!==null,'Test failed: form exists');
+console.assert(document.querySelectorAll('.testimonial').length>=3,'Test failed: testimonials exist');
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+initAnimations();
+initButtons();
+initForm();
+runBasicTests();
+});
+
+</script>
+
+</body>
+</html>
